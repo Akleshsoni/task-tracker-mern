@@ -1,0 +1,25 @@
+import React, { useState, useCallback } from "react";
+
+export function useToast() {
+  const [toasts, setToasts] = useState([]);
+
+  const addToast = useCallback((message, type = "success") => {
+    const id = Date.now();
+    setToasts(t => [...t, { id, message, type }]);
+    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3000);
+  }, []);
+
+  return { toasts, addToast };
+}
+
+export function ToastContainer({ toasts }) {
+  return (
+    <div className="toast-container">
+      {toasts.map(t => (
+        <div key={t.id} className={`toast toast-${t.type}`}>
+          {t.type === "success" ? "✅" : t.type === "error" ? "❌" : "ℹ️"} {t.message}
+        </div>
+      ))}
+    </div>
+  );
+}
